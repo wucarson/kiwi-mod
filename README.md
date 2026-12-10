@@ -1,6 +1,12 @@
-# 工作面板（work-panel）
+# kiwi mod（工作面板）
 
-在 Claude Code 旁顯示三個區塊：當前任務、工作進度（進行中／已完成／待辦分頁，進行中附整體完成度進度條）、狀態（localhost:4301 伺服器、今日與本週 Token 用量）。
+在 Claude Code 旁顯示奇異鳥寵物、工作進度與 Token 用量。
+
+<img src="docs/kiwi-panel.png" alt="kiwi mod 面板截圖：上方是奇異鳥寵物，下方是工作進度與用量" width="360">
+
+- **奇異鳥**：心情跟著 Claude 的狀態變（思考、寫入、等你回覆、閒置太久就睡著），可以點牠互動。
+- **工作**：當前任務與完成度進度條。
+- **用量**：localhost:4301 伺服器狀態、今日與本週 Token 用量。
 
 ## 使用
 
