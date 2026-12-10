@@ -277,8 +277,11 @@ function showStatus($: any) {
 }
 
 // ---- 分割面板程式 ----
+// 寫入轉接檔而非複製：面板永遠載入 mod 目錄裡的最新程式，不會停在舊版
 async function installViewer($: any) {
-  await $.fs.copy(`${$.plugin.root}/viewer/work-panel.mjs`, `${await panelDir($)}/work-panel.mjs`).catch(() => {})
+  const src = `${$.plugin.root}/viewer/work-panel.mjs`.replace(/\\/g, '/')
+  const stub = `#!/usr/bin/env node\n// kiwi mod 轉接檔：由 mod 自動產生，載入最新面板\nimport { pathToFileURL } from 'node:url'\nawait import(pathToFileURL(${JSON.stringify(src)}).href)\n`
+  await $.fs.write(`${await panelDir($)}/work-panel.mjs`, stub).catch(() => {})
 }
 const MANUAL = 'node "$env:USERPROFILE\\.claude\\work-panel\\work-panel.mjs"'
 async function openSplit($: any) {
