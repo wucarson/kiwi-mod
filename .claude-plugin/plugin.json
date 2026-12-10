@@ -1,0 +1,6 @@
+{
+  "name": "work-panel",
+  "version": "0.1.0",
+  "description": "側邊面板：4301 伺服器狀態、工作進度、當日／當週 Token 用量",
+  "types": "./types/index.d.ts"
+}
